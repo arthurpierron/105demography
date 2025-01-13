@@ -6,6 +6,10 @@
 ##
 
 SRC = demography.c \
+	  my_str_to_word_array.c \
+	  my_strlen.c \
+	  my_strncpy.c \
+	  my_strcmp.c \
 
 OBJ = $(SRC:.c=.o)
 
