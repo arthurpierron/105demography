@@ -25,7 +25,7 @@ void condition(char **tab, char const *str, int len_mot, int j)
         if (str[i] >= 'A' && str[i] <= 'Z' ||
         (str[i] >= '0' && str[i] <= '9') ||
         (str[i] >= 'a' && str[i] <= 'z') || str[i] == '&'
-        || str[i] == ' ' || str[i] == '.' || str[i] == '-'){
+        || str[i] == ' ' || str[i] == '.' || str[i] == '-') {
             len_mot += 1;
             continue;
         }

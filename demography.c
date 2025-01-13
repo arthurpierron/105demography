@@ -27,7 +27,7 @@ info_t *init(char *line)
 {
     info_t *info = malloc(sizeof(info_t));
 
-    info->tab = my_str_to_world_array(line, ';');
+    info->tab = my_str_to_word_array(line);
     return info;
 }
 
