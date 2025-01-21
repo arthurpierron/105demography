@@ -42,6 +42,7 @@ def take_index(name_countries, abv_countries, av):
     i = 0
     j = 0
     tab = []
+    print_countries = []
     print("Country: ", end="")
     while i < len(name_countries):
         try:
@@ -49,14 +50,21 @@ def take_index(name_countries, abv_countries, av):
         except IndexError:
             break
         if av[j] == abv_countries[i]:
-            if j == len(av) - 1:
-                print(name_countries[i])
-            else:
-                print(name_countries[i], end=", ")
+            # if j == len(av) - 1:
+            #     print(name_countries[i])
+            # else:
+            #     print(name_countries[i], end=", ")
+            print_countries.append(name_countries[i])
             tab.append(i)
             j += 1
             i = 0
         i += 1
+    print_countries.sort()
+    for j in range (len(print_countries)):
+        if j == len(print_countries) - 1:
+            print(print_countries[j])
+        else:
+            print(print_countries[j], end=", ")
     tab.sort()
     return tab
 
@@ -90,6 +98,45 @@ def first_part(countries_line, time):
         j += 1
     print("    Root-mean-square deviation: ", format(math.sqrt(result) / 1000000, ".2f"), sep = "")
     print("    Population in 2050: ", format((2050 * a + b) / 1000000, ".2f"), sep = "")
+    return (2050 * a + b) / 1000000
+
+def second_part(countries_line, time):
+    nb_popu = nb_pop(countries_line)
+    print("Fit2")
+    data_lin = [0] * 4
+    for i in range(len(nb_popu)):
+        data_lin[0] += time[i]
+        data_lin[1] += nb_popu[i]
+        data_lin[2] += nb_popu[i] * nb_popu[i]
+        data_lin[3] += nb_popu[i] * time[i]
+    b = (data_lin[0] * data_lin[2] - data_lin[1] * data_lin[3]) / (len(time) * data_lin[2] - data_lin[1] * data_lin[1])
+    a = (len(time) * data_lin[3] - data_lin[0] * data_lin[1]) / (len(time) * data_lin[2] - data_lin[1] * data_lin[1])
+    if b >= 0:
+        print("    X = ", format(a * 1000000, ".2f"), " Y + ", format(b, ".2f"), sep = "")
+    else:
+        print("    X = ", format(a * 1000000, ".2f"), " Y - ", format(b * -1, ".2f"), sep = "")
+    j = 0
+    result = 0
+    while (j < len(nb_popu)):
+        function = (time[j] - b) / a
+        result += ((function - nb_popu[j]) * (function - nb_popu[j])) / len(nb_popu)
+        j += 1
+    print("    Root-mean-square deviation: ", format(math.sqrt(result) / 1000000, ".2f"), sep = "")
+    print("    Population in 2050: ", format(((2050 - b) / a) /1000000, ".2f"), sep = "")
+    return ((2050 - b) / a) / 1000000
+
+def calculate_correlation(x, y):
+    n = len(x)
+    sum_x = sum(x)
+    sum_y = sum(y)
+    sum_xy = sum(x[i] * y[i] for i in range(n))
+    sum_x2 = sum(x[i]**2 for i in range(n))
+    sum_y2 = sum(y[i]**2 for i in range(n))
+    numerator = n * sum_xy - sum_x * sum_y
+    denominator = math.sqrt((n * sum_x2 - sum_x**2) * (n * sum_y2 - sum_y**2))
+    if denominator == 0:
+        return 0
+    return numerator / denominator
 
 def main():
     av = []
@@ -103,6 +150,9 @@ def main():
     countries_index = take_index(search_country(info, 0), search_country(info, 1), av)
     countries_line, time = take_countries_info(info, countries_index)
     first_part(countries_line, time)
+    second_part(countries_line, time)
+    correlation = calculate_correlation(time, nb_pop(countries_line))
+    print("Correlation: ", format(correlation, ".4f"), sep="")
 
 if __name__ == "__main__":
     main()
