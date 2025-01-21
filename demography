@@ -4,6 +4,16 @@ import sys, os, math, csv
 from sys import*
 from math import*
 
+def error_handling(av, info):
+    name_countries = search_country(info, 0)
+    abv_countries = search_country(info, 1)
+    invalid_args = []
+    for arg in av:
+        if arg not in abv_countries:
+            invalid_args.append(arg)
+    if invalid_args:
+        exit(84)
+
 def search_country(info, j):
     tab = []
     for i in range(len(info)):
@@ -50,10 +60,6 @@ def take_index(name_countries, abv_countries, av):
         except IndexError:
             break
         if av[j] == abv_countries[i]:
-            # if j == len(av) - 1:
-            #     print(name_countries[i])
-            # else:
-            #     print(name_countries[i], end=", ")
             print_countries.append(name_countries[i])
             tab.append(i)
             j += 1
@@ -147,6 +153,7 @@ def main():
     if len(av) < 1:
         exit(84)
     info = take_info()
+    error_handling(av, info)
     countries_index = take_index(search_country(info, 0), search_country(info, 1), av)
     countries_line, time = take_countries_info(info, countries_index)
     first_part(countries_line, time)
